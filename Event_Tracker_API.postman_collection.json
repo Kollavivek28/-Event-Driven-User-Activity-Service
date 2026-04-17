@@ -1,0 +1,208 @@
+{
+  "info": {
+    "name": "Event Tracker API",
+    "description": "Collection for testing Event Tracker microservice",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "event": [],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["health"]
+        },
+        "description": "Check API service health status"
+      },
+      "response": []
+    },
+    {
+      "name": "Submit Valid Activity",
+      "event": [],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userId\": \"a1b2c3d4-e5f6-7890-1234-567890abcdef\",\n  \"eventType\": \"user_login\",\n  \"timestamp\": \"2023-10-27T10:00:00Z\",\n  \"payload\": {\n    \"ipAddress\": \"192.168.1.1\",\n    \"device\": \"desktop\",\n    \"browser\": \"Chrome\"\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/v1/activities",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "v1", "activities"]
+        },
+        "description": "Submit a valid user activity event"
+      },
+      "response": []
+    },
+    {
+      "name": "Submit Activity - Page View",
+      "event": [],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userId\": \"user-456\",\n  \"eventType\": \"page_view\",\n  \"timestamp\": \"2023-10-27T10:05:00Z\",\n  \"payload\": {\n    \"page\": \"/products/123\",\n    \"referrer\": \"/products\",\n    \"duration\": 5000\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/v1/activities",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "v1", "activities"]
+        },
+        "description": "Submit a page view event"
+      },
+      "response": []
+    },
+    {
+      "name": "Submit Activity - Button Click",
+      "event": [],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userId\": \"user-789\",\n  \"eventType\": \"button_click\",\n  \"timestamp\": \"2023-10-27T10:10:00Z\",\n  \"payload\": {\n    \"buttonId\": \"subscribe-btn\",\n    \"page\": \"/home\",\n    \"x\": 100,\n    \"y\": 200\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/v1/activities",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "v1", "activities"]
+        },
+        "description": "Submit a button click event"
+      },
+      "response": []
+    },
+    {
+      "name": "Submit Activity - Missing userId",
+      "event": [],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"eventType\": \"user_login\",\n  \"timestamp\": \"2023-10-27T10:00:00Z\",\n  \"payload\": {\n    \"device\": \"desktop\"\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/v1/activities",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "v1", "activities"]
+        },
+        "description": "Test validation - missing userId (should return 400)"
+      },
+      "response": []
+    },
+    {
+      "name": "Submit Activity - Invalid Timestamp",
+      "event": [],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userId\": \"user-123\",\n  \"eventType\": \"user_login\",\n  \"timestamp\": \"2023-10-27\",\n  \"payload\": {\n    \"device\": \"desktop\"\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/v1/activities",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "v1", "activities"]
+        },
+        "description": "Test validation - invalid timestamp format (should return 400)"
+      },
+      "response": []
+    },
+    {
+      "name": "Submit Activity - Empty Payload",
+      "event": [],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userId\": \"user-123\",\n  \"eventType\": \"user_login\",\n  \"timestamp\": \"2023-10-27T10:00:00Z\",\n  \"payload\": {}\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/v1/activities",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "v1", "activities"]
+        },
+        "description": "Submit activity with empty payload (should succeed)"
+      },
+      "response": []
+    },
+    {
+      "name": "Bulk Submit - Test Rate Limiting",
+      "event": [],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userId\": \"rate-limit-test\",\n  \"eventType\": \"test_event\",\n  \"timestamp\": \"{{$timestamp}}\",\n  \"payload\": {\n    \"index\": {{$randomInt}}\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/v1/activities",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "v1", "activities"]
+        },
+        "description": "Run this request 51 times to test rate limiting (should fail on 51st)"
+      },
+      "response": []
+    }
+  ]
+}

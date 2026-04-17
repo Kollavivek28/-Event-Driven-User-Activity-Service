@@ -1,0 +1,30 @@
+{
+  "name": "activity-tracker-consumer",
+  "version": "1.0.0",
+  "description": "Consumer service for processing activity events from RabbitMQ",
+  "main": "src/worker.js",
+  "scripts": {
+    "start": "node src/worker.js",
+    "dev": "nodemon src/worker.js",
+    "test": "jest --coverage",
+    "test:watch": "jest --watch"
+  },
+  "keywords": [
+    "event",
+    "consumer",
+    "rabbitmq",
+    "worker"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "amqplib": "^0.10.4",
+    "mongoose": "^7.5.0",
+    "dotenv": "^16.3.1",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "nodemon": "^3.0.1"
+  }
+}
